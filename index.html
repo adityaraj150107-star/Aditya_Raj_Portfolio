@@ -217,6 +217,107 @@
     .arrow-icon {
       transition: transform 0.25s ease, color 0.25s ease;
     }
+  
+    /* ===== Motion-rich portfolio polish (responsive + touch friendly) ===== */
+    :root {
+      --motion-accent: #ff7a00;
+      --motion-pink: #ff4fa3;
+      --motion-violet: #a78bfa;
+      --motion-cyan: #38d9cf;
+      --pointer-x: 50%;
+      --pointer-y: 30%;
+    }
+    body { position: relative; }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(520px circle at var(--pointer-x) var(--pointer-y), rgba(255,122,0,.105), transparent 68%);
+      transition: opacity .25s ease;
+    }
+    main { max-width:  min(1380px, 94vw) !important; }
+    main > section { scroll-margin-top: 96px; }
+    #hero { min-height: min(88vh, 900px) !important; padding-block: 4.5rem 3rem; }
+    #hero h1 {
+      font-size: clamp(4.8rem, 11vw, 9.4rem) !important;
+      line-height: .86 !important; letter-spacing: -.075em !important;
+      text-wrap: balance; transition: letter-spacing .45s cubic-bezier(.2,.8,.2,1);
+    }
+    #hero h1:hover { letter-spacing: -.045em !important; }
+    #hero h1 .hollow-text {
+      -webkit-text-stroke: 2px transparent;
+      background: linear-gradient(100deg,#ff7a00 5%,#ff4fa3 48%,#a78bfa 82%,#38d9cf);
+      background-size: 220% 220%; background-position: 0% 50%;
+      -webkit-background-clip: text; background-clip: text;
+      animation: gradientDrift 7s ease-in-out infinite alternate;
+      filter: drop-shadow(0 8px 28px rgba(255,122,0,.12));
+    }
+    @keyframes gradientDrift { to { background-position: 100% 50%; } }
+    main > section:not(#hero) h2 {
+      display: inline-block; font-size: clamp(2.35rem, 5.5vw, 4.4rem) !important;
+      line-height: 1.02; letter-spacing: -.065em !important;
+      background: linear-gradient(100deg,var(--text-primary) 15%,#ff9a3c 52%,#d58cff 88%);
+      background-size: 220% auto; background-position: 0% center;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      transition: background-position .65s ease, transform .45s cubic-bezier(.2,.8,.2,1);
+    }
+    main > section:not(#hero) h2:hover,
+    main > section:not(#hero) h2:active { background-position: 100% center; transform: translateX(8px); }
+    .nav-link, .mobile-nav-link, button, a, .surface-card, .timeline-row {
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-link { position: relative; transition: color .25s ease, transform .25s ease !important; }
+    .nav-link:hover, .nav-link:focus-visible { transform: translateY(-3px); color: #ff9a3c !important; }
+    .surface-card, .timeline-row, .contact-card, .project-card, .skill-card {
+      transition: transform .42s cubic-bezier(.2,.8,.2,1), border-color .35s ease, box-shadow .35s ease, background .35s ease !important;
+      transform-style: preserve-3d;
+    }
+    .surface-card:hover, .contact-card:hover, .project-card:hover, .skill-card:hover,
+    .surface-card:focus-within, .contact-card:focus-within {
+      transform: translateY(-9px) scale(1.012);
+      border-color: rgba(255,154,60,.7) !important;
+      box-shadow: 0 22px 54px rgba(255,122,0,.13), 0 0 0 1px rgba(255,122,0,.12) !important;
+    }
+    .float-a { animation-duration: 5.6s !important; }
+    .float-b { animation-duration: 6.2s !important; }
+    .rainbow-ring { animation-duration: 10s !important; }
+    .reveal { transform: translateY(38px) scale(.985); filter: blur(3px); }
+    .reveal.visible { filter: blur(0); }
+    a:not(.nav-link):not([class*="bg-"]), button {
+      transition: color .25s ease, border-color .25s ease, background .25s ease, transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+    }
+    a:focus-visible, button:focus-visible { outline: 2px solid #ff9a3c; outline-offset: 4px; }
+    .motion-word { display: inline-block; transition: color .25s ease, transform .3s cubic-bezier(.2,.8,.2,1); }
+    .motion-word:hover, .motion-word:active { color: #ff9a3c; transform: translateY(-3px); }
+    .motion-orb {
+      position: fixed; width: 230px; height: 230px; border-radius: 50%;
+      pointer-events: none; z-index: 40; opacity: 0; transform: translate(-50%,-50%) scale(.7);
+      background: radial-gradient(circle,rgba(255,122,0,.12),rgba(167,139,250,.07) 42%,transparent 72%);
+      transition: opacity .3s ease, transform .35s ease; mix-blend-mode: screen;
+    }
+    .motion-orb.is-visible { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+    .motion-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 100;
+      background: linear-gradient(90deg,#ff7a00,#ff4fa3,#a78bfa,#38d9cf);
+      box-shadow: 0 0 14px rgba(255,122,0,.55);
+    }
+    @media (hover: none) {
+      .motion-orb { display: none; }
+      main > section:not(#hero) h2:active { transform: scale(.985); }
+      .surface-card:active, .contact-card:active, .project-card:active, .skill-card:active {
+        transform: translateY(-4px) scale(.99);
+        border-color: rgba(255,154,60,.75) !important;
+      }
+    }
+    @media (max-width: 640px) {
+      main { max-width: 100% !important; }
+      #hero { min-height: auto !important; padding-top: 2rem; }
+      #hero h1 { font-size: clamp(4.2rem, 19vw, 6.4rem) !important; }
+      main > section:not(#hero) h2 { font-size: clamp(2.25rem, 10vw, 3.2rem) !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .motion-orb, .motion-progress { display: none !important; }
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-teal-400/30 selection:text-teal-200">
@@ -1121,5 +1222,66 @@
       updateNavIndicator();
     });
   </script>
+
+  <script>
+    // Pointer glow, scroll progress, and gentle card motion.
+    (() => {
+      const root = document.documentElement;
+      const orb = document.createElement('div');
+      orb.className = 'motion-orb';
+      orb.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(orb);
+      const progress = document.createElement('div');
+      progress.className = 'motion-progress';
+      progress.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(progress);
+
+      let pointerFrame = 0;
+      const movePointer = (event) => {
+        if (event.pointerType === 'touch') return;
+        if (pointerFrame) cancelAnimationFrame(pointerFrame);
+        pointerFrame = requestAnimationFrame(() => {
+          root.style.setProperty('--pointer-x', event.clientX + 'px');
+          root.style.setProperty('--pointer-y', event.clientY + 'px');
+          orb.style.left = event.clientX + 'px';
+          orb.style.top = event.clientY + 'px';
+          orb.classList.add('is-visible');
+        });
+      };
+      window.addEventListener('pointermove', movePointer, { passive: true });
+      document.addEventListener('pointerleave', () => orb.classList.remove('is-visible'));
+
+      const updateProgress = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+      updateProgress();
+
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.surface-card, .contact-card, .project-card, .skill-card').forEach(card => {
+          card.addEventListener('pointermove', event => {
+            const rect = card.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width;
+            const y = (event.clientY - rect.top) / rect.height;
+            card.style.transform = 'perspective(900px) translateY(-7px) rotateX(' +
+              ((.5 - y) * 3.5) + 'deg) rotateY(' + ((x - .5) * 3.5) + 'deg)';
+          });
+          card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+        });
+      }
+
+      // Touch users get the same colour response without needing a hover device.
+      document.querySelectorAll('main h2, #hero h1, .nav-link, .mobile-nav-link').forEach(el => {
+        el.addEventListener('touchstart', () => el.classList.add('motion-touched'), { passive: true });
+        el.addEventListener('touchend', () => {
+          window.setTimeout(() => el.classList.remove('motion-touched'), 420);
+        }, { passive: true });
+      });
+    })();
+  </script>
+
 </body>
 </html>
