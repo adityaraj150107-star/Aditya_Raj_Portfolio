@@ -318,6 +318,55 @@
       .motion-orb, .motion-progress { display: none !important; }
     }
 
+  
+    /* Interactive skill chips: animated on hover, press and touch */
+    .skill-pill {
+      position: relative; isolation: isolate; overflow: hidden;
+      cursor: pointer; user-select: none; touch-action: manipulation;
+      transform: translateZ(0);
+      transition: color .28s ease, border-color .28s ease, background .28s ease,
+                  transform .32s cubic-bezier(.2,.85,.25,1), box-shadow .32s ease !important;
+      animation: skillChipFloat 4.8s ease-in-out infinite;
+    }
+    .skill-pill:nth-child(2n) { animation-delay: -.8s; }
+    .skill-pill:nth-child(3n) { animation-delay: -1.6s; }
+    @keyframes skillChipFloat {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -2px; }
+    }
+    .skill-pill::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0;
+      background: linear-gradient(110deg,rgba(255,122,0,.28),rgba(255,79,163,.22),rgba(167,139,250,.25));
+      transition: opacity .28s ease;
+    }
+    .skill-pill::after {
+      content: ""; position: absolute; top: -120%; left: -45%; width: 35%; height: 340%;
+      background: linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+      transform: rotate(24deg) translateX(-180%);
+      transition: transform .65s cubic-bezier(.2,.8,.2,1);
+      pointer-events: none;
+    }
+    .skill-pill:hover, .skill-pill:focus-visible, .skill-pill.is-pressed {
+      color: #fff !important; border-color: rgba(255,154,60,.85) !important;
+      background-color: rgba(255,122,0,.12) !important;
+      transform: translateY(-5px) scale(1.075);
+      box-shadow: 0 9px 24px rgba(255,122,0,.18), 0 0 0 1px rgba(255,79,163,.12);
+      animation-play-state: paused;
+    }
+    .skill-pill:hover::before, .skill-pill.is-pressed::before { opacity: 1; }
+    .skill-pill:hover::after, .skill-pill.is-pressed::after { transform: rotate(24deg) translateX(520%); }
+    .skill-pill:active { transform: translateY(-1px) scale(.96); }
+    @media (hover: none) {
+      .skill-pill { animation-duration: 5.6s; }
+      .skill-pill:active, .skill-pill.is-pressed {
+        transform: scale(1.09) translateY(-3px);
+        box-shadow: 0 8px 22px rgba(255,122,0,.2);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .skill-pill { animation: none !important; transition: none !important; }
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-teal-400/30 selection:text-teal-200">
@@ -485,15 +534,15 @@
 
           <!-- Rounded Skill Pills -->
           <div class="flex flex-wrap gap-2 pt-3">
-            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">Python</span>
-            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">SQL / SQLite</span>
-            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">Flask</span>
-            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">FastAPI</span>
-            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">Machine Learning</span>
-            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">Deep Learning</span>
-            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">NLP</span>
-            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">Generative AI</span>
-            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">LangChain</span>
+            <span class="skill-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">Python</span>
+            <span class="skill-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">SQL / SQLite</span>
+            <span class="skill-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">Flask</span>
+            <span class="skill-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">FastAPI</span>
+            <span class="skill-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">Machine Learning</span>
+            <span class="skill-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">Deep Learning</span>
+            <span class="skill-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">NLP</span>
+            <span class="skill-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">Generative AI</span>
+            <span class="skill-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">LangChain</span>
           </div>
         </div>
 
@@ -1279,6 +1328,30 @@
         el.addEventListener('touchend', () => {
           window.setTimeout(() => el.classList.remove('motion-touched'), 420);
         }, { passive: true });
+      });
+    })();
+  </script>
+
+
+  <script>
+    (() => {
+      document.querySelectorAll('.skill-pill').forEach((chip) => {
+        chip.setAttribute('tabindex', '0');
+        chip.setAttribute('role', 'button');
+        chip.setAttribute('aria-label', chip.textContent.trim() + ' skill');
+        let releaseTimer;
+        const press = () => {
+          chip.classList.add('is-pressed');
+          window.clearTimeout(releaseTimer);
+          releaseTimer = window.setTimeout(() => chip.classList.remove('is-pressed'), 520);
+        };
+        chip.addEventListener('pointerdown', press, { passive: true });
+        chip.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            press();
+          }
+        });
       });
     })();
   </script>
