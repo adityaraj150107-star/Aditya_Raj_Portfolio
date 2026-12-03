@@ -1,85 +1,1125 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#111111"><meta name="description" content="Aditya Raj — BCA developer portfolio in web development, AI and machine learning.">
-  <title>Aditya Raj | Developer Portfolio</title><link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya Raj | AI/ML Developer &amp; BCA Student Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-primary: #060913;
+      --bg-secondary: #0c1222;
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --stroke-color: #f8fafc;
+      --nav-bg: rgba(6, 9, 19, 0.82);
+    }
+
+    html.light {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --stroke-color: #0f172a;
+      --nav-bg: rgba(248, 250, 252, 0.88);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .glass-nav {
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .surface-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .surface-card:hover {
+      border-color: rgba(45, 212, 191, 0.55);
+      box-shadow: 0 12px 34px -12px rgba(45, 212, 191, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .hollow-text {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--stroke-color);
+      transition: -webkit-text-stroke-color 0.35s ease;
+    }
+    @media (max-width: 640px) {
+      .hollow-text { -webkit-text-stroke: 1.5px var(--stroke-color); }
+    }
+
+    /* Rainbow gradient ring around Hero photo */
+    .rainbow-ring {
+      background: conic-gradient(
+        from 0deg,
+        #fbbf24,
+        #f97316,
+        #ec4899,
+        #a855f7,
+        #3b82f6,
+        #2dd4bf,
+        #fbbf24
+      );
+      animation: spinSlow 14s linear infinite;
+    }
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Floating glassmorphic skill chips */
+    @keyframes floatA {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes floatB {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(8px); }
+    }
+    .float-a { animation: floatA 4.2s ease-in-out infinite; }
+    .float-b { animation: floatB 4.8s ease-in-out infinite; }
+
+    /* Ambient Hero Glow */
+    .ambient-glow {
+      background: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.22), rgba(45, 212, 191, 0.14) 45%, transparent 72%);
+      filter: blur(48px);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Typing cursor */
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.15em;
+      background-color: #2dd4bf;
+      vertical-align: text-bottom;
+      margin-left: 3px;
+      animation: blink 0.9s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Active nav sliding underline */
+    #nav-indicator {
+      position: absolute;
+      bottom: -1px;
+      height: 2.5px;
+      background: #f59e0b;
+      border-radius: 9999px;
+      transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    /* Timeline Circle Motion (Vaishnavi Sarode exact hover-fill + pulse + line draw) */
+    .timeline-line {
+      position: relative;
+    }
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      width: 2px;
+      height: 0%;
+      background: linear-gradient(to bottom, #2dd4bf, rgba(45, 212, 191, 0.25));
+      transition: height 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible .timeline-line::before {
+      height: calc(100% - 16px);
+    }
+    .timeline-circle {
+      position: relative;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      border: 2px solid #2dd4bf;
+      background-color: var(--bg-primary);
+      transition: background-color 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      flex-shrink: 0;
+    }
+    .timeline-circle::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 9999px;
+      border: 1.5px solid #2dd4bf;
+      opacity: 0;
+      animation: circlePulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .timeline-row:hover .timeline-circle {
+      background-color: #2dd4bf;
+      transform: scale(1.22);
+      box-shadow: 0 0 16px rgba(45, 212, 191, 0.65);
+    }
+    @keyframes circlePulse {
+      0% { transform: scale(0.85); opacity: 0.7; }
+      75% { transform: scale(1.75); opacity: 0; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    /* Segmented bar smooth animation */
+    .seg-bar-fill {
+      transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Contact card arrow hover */
+    .contact-card:hover .arrow-icon {
+      color: #2dd4bf;
+      transform: translate(3px, -3px);
+    }
+    .arrow-icon {
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+  </style>
 </head>
-<body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar"><a class="brand" href="#home"><span class="brand-mark">A<span>R</span></span><span>Aditya<span class="muted">.dev</span></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-    <nav id="nav" aria-label="Main navigation"><a class="nav-link active" href="#home">Home</a><a class="nav-link" href="#resume">Resume</a><a class="nav-link" href="#projects">Projects &amp; Certificate</a><a class="nav-link" href="#contact">Contact</a><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span id="themeIcon">☾</span></button></nav>
+<body class="antialiased selection:bg-teal-400/30 selection:text-teal-200">
+
+  <!-- Sticky Glass Navbar -->
+  <header class="glass-nav fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <span class="font-display font-bold text-lg tracking-tight px-2.5 py-1 rounded-lg border border-slate-700/60 bg-slate-900/60 text-white group-hover:border-teal-400 transition-colors">
+          AR
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-6 relative h-full">
+        <a href="#about" data-nav="about" class="nav-link text-sm font-medium text-slate-400 hover:text-teal-400 transition-colors py-5">About</a>
+        <a href="#dashboard" data-nav="dashboard" class="nav-link text-sm font-medium text-slate-400 hover:text-teal-400 transition-colors py-5">Dashboard</a>
+        <a href="#projects" data-nav="projects" class="nav-link text-sm font-medium text-slate-400 hover:text-teal-400 transition-colors py-5">Projects</a>
+        <a href="#skills" data-nav="skills" class="nav-link text-sm font-medium text-slate-400 hover:text-teal-400 transition-colors py-5">Skills</a>
+        <a href="#education" data-nav="education" class="nav-link text-sm font-medium text-slate-400 hover:text-teal-400 transition-colors py-5">Experience</a>
+        <a href="#learning" data-nav="learning" class="nav-link text-sm font-medium text-slate-400 hover:text-teal-400 transition-colors py-5">Learning</a>
+        <a href="#contact" data-nav="contact" class="nav-link text-sm font-medium text-slate-400 hover:text-teal-400 transition-colors py-5">Contact</a>
+        <span id="nav-indicator" class="opacity-0"></span>
+      </nav>
+
+      <!-- Theme Toggle + Mobile Menu Button -->
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/50 hover:border-teal-400/60 transition-colors">
+          <i data-lucide="sun" id="theme-icon-sun" class="w-3.5 h-3.5 text-amber-400"></i>
+          <i data-lucide="moon" id="theme-icon-moon" class="w-3.5 h-3.5 text-slate-700 hidden"></i>
+          <span id="theme-label">Light mode</span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="md:hidden p-2 rounded-lg border border-slate-700/50 hover:border-teal-400/60 transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/50 px-6 py-4 space-y-3">
+      <a href="#about" class="mobile-nav-link block text-sm font-medium hover:text-teal-400">About</a>
+      <a href="#dashboard" class="mobile-nav-link block text-sm font-medium hover:text-teal-400">Dashboard</a>
+      <a href="#projects" class="mobile-nav-link block text-sm font-medium hover:text-teal-400">Projects</a>
+      <a href="#skills" class="mobile-nav-link block text-sm font-medium hover:text-teal-400">Skills</a>
+      <a href="#education" class="mobile-nav-link block text-sm font-medium hover:text-teal-400">Experience</a>
+      <a href="#learning" class="mobile-nav-link block text-sm font-medium hover:text-teal-400">Learning</a>
+      <a href="#contact" class="mobile-nav-link block text-sm font-medium hover:text-teal-400">Contact</a>
+    </div>
   </header>
-  <main>
-    <section class="hero section-wrap" id="home">
-      <div class="hero-copy reveal"><div class="eyebrow"><span class="status-dot"></span> BCA STUDENT · DEVELOPER · AI ENTHUSIAST</div>
-        <p class="welcome">Welcome to my portfolio</p><h1>Hi, I'm <span class="gradient-text">Aditya Raj.</span><br><span class="typed-line">I build <span id="typed">web experiences</span><span class="cursor">|</span></span></h1>
-        <p class="hero-description">I’m Aditya Raj, a BCA student and developer interested in building practical web applications, backend systems, and AI-powered solutions.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#projects" data-open-projects>View Project <span>↗</span></a><a class="button button-ghost" href="#contact">Start a Conversation <span>↗</span></a></div>
-        <div class="home-contact-details"><a class="home-contact-item" href="mailto:adityaraj150107@gmail.com"><span class="home-contact-icon">✉</span><span>adityaraj150107@gmail.com</span></a><span class="home-contact-item"><span class="home-contact-icon">📍</span><span>Gujarat, India</span></span></div>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-20 space-y-28">
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="min-h-[76vh] flex items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+        <!-- Left Column -->
+        <div class="lg:col-span-7 space-y-5">
+          <h1 class="font-display font-bold text-5xl sm:text-7xl tracking-tight leading-[0.98]">
+            Aditya<br />
+            <span class="hollow-text">Raj</span>
+          </h1>
+
+          <div class="text-xl sm:text-2xl font-medium text-teal-400 min-h-[2rem]">
+            <span id="typewriter-text"></span><span class="cursor-blink"></span>
+          </div>
+
+          <p class="text-base sm:text-lg leading-relaxed max-w-xl" style="color: var(--text-secondary);">
+            Hi, I am <strong class="font-semibold" style="color: var(--text-primary);">Aditya Raj</strong>, an aspiring AI/ML Developer and BCA student building intelligent applications, scalable backends, and practical solutions to real-world problems.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#projects" class="px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-amber-500/20 hover:scale-[1.02]">
+              See my projects
+            </a>
+            <a href="#contact" class="px-6 py-3 rounded-full border border-slate-600/70 hover:border-teal-400 font-semibold text-sm transition-all hover:text-teal-400">
+              Get in touch
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Rainbow Ring Photo + 4 Floating Skill Cards -->
+        <div class="lg:col-span-5 flex justify-center relative py-8">
+          <div class="ambient-glow absolute inset-0 rounded-full pointer-events-none"></div>
+
+          <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+            <!-- Spinning Rainbow Border -->
+            <div class="rainbow-ring absolute inset-0 rounded-full p-1.5 shadow-2xl">
+              <div class="w-full h-full rounded-full" style="background-color: var(--bg-primary);"></div>
+            </div>
+
+            <!-- Inner Profile Photo -->
+            <div class="relative z-10 w-[calc(100%-14px)] h-[calc(100%-14px)] rounded-full flex flex-col items-center justify-center overflow-hidden border border-slate-700/40" style="background: radial-gradient(circle at 30% 25%, rgba(45, 212, 191, 0.16), rgba(15, 23, 42, 0.95) 70%);">
+              <img
+                src="https://raw.githubusercontent.com/adityaraj150107-star/Aditya_Raj_Portfolio/main/assets/aditya-raj.jpeg"
+                alt="Aditya Raj"
+                class="w-full h-full object-cover object-top rounded-full transition-transform duration-500 hover:scale-105"
+                onerror="this.style.display='none'; var fb=document.getElementById('avatar-fallback'); fb.classList.remove('hidden'); fb.classList.add('flex');"
+              />
+              <div id="avatar-fallback" class="hidden flex-col items-center justify-center w-full h-full">
+                <span class="font-display font-bold text-6xl tracking-tight bg-gradient-to-br from-teal-300 via-white to-amber-300 bg-clip-text text-transparent">AR</span>
+                <span class="mt-2 text-xs font-mono tracking-widest uppercase text-teal-400/90">AI / ML Developer</span>
+              </div>
+            </div>
+
+            <!-- 4 Floating Glassmorphic Skill Cards (matching Vaishnavi's hero style) -->
+            <div class="float-a absolute -top-3 -left-8 z-20 px-3 py-2 rounded-xl backdrop-blur-md bg-slate-900/85 border border-purple-400/35 shadow-xl flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-md bg-purple-500/20 text-purple-300 text-[10px] font-bold flex items-center justify-center">Py</span>
+              <div class="leading-tight">
+                <p class="text-xs font-semibold text-white">Python</p>
+                <p class="text-[10px] text-slate-400">ML · FastAPI · Flask</p>
+              </div>
+            </div>
+
+            <div class="float-b absolute top-8 -right-8 z-20 px-3 py-2 rounded-xl backdrop-blur-md bg-slate-900/85 border border-teal-400/35 shadow-xl flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-md bg-teal-500/20 text-teal-300 text-[10px] font-bold flex items-center justify-center">AI</span>
+              <div class="leading-tight">
+                <p class="text-xs font-semibold text-white">AI / ML</p>
+                <p class="text-[10px] text-slate-400">Deep Learning · NLP</p>
+              </div>
+            </div>
+
+            <div class="float-b absolute bottom-8 -left-10 z-20 px-3 py-2 rounded-xl backdrop-blur-md bg-slate-900/85 border border-blue-400/35 shadow-xl flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-md bg-blue-500/20 text-blue-300 text-[10px] font-bold flex items-center justify-center">DB</span>
+              <div class="leading-tight">
+                <p class="text-xs font-semibold text-white">SQL / SQLite</p>
+                <p class="text-[10px] text-slate-400">SQLAlchemy · Data</p>
+              </div>
+            </div>
+
+            <div class="float-a absolute -bottom-3 -right-4 z-20 px-3 py-2 rounded-xl backdrop-blur-md bg-slate-900/85 border border-amber-400/35 shadow-xl flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-md bg-amber-500/20 text-amber-300 text-[10px] font-bold flex items-center justify-center">Gen</span>
+              <div class="leading-tight">
+                <p class="text-xs font-semibold text-white">Gen AI</p>
+                <p class="text-[10px] text-slate-400">LangChain · Agents</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="hero-art reveal"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="profile-card"><div class="card-top"><span class="window-dots"><i></i><i></i><i></i></span><span class="mono">PROFILE.EXE</span><span class="online-label">ONLINE</span></div><div class="avatar-wrap"><div class="avatar-glow"></div><img class="avatar avatar-photo" src="assets/aditya-raj.jpeg" alt="Aditya Raj profile photo"><div class="avatar-ring"></div></div><h2>Aditya Raj</h2><p class="role">Full-Stack & AI Developer</p><div class="card-line"></div><div class="profile-stats"><div><strong>10+</strong><span>Tech skills</span></div><div><strong>AI + Web</strong><span>Focus areas</span></div><div><strong>∞</strong><span>Curiosity</span></div></div><div class="floating-chip chip-python"><b>Py</b> Python</div><div class="floating-chip chip-ai"><b>✳</b> AI / ML</div><div class="floating-chip chip-code"><b>&lt;/&gt;</b> Build. Learn. Repeat.</div></div><div class="art-caption mono">// turning ideas into working projects</div></div>
-      <a class="scroll-hint" href="#expertise"><span class="scroll-mouse"></span> SCROLL TO EXPLORE <span>↓</span></a>
     </section>
-    <section class="section-wrap section-block" id="expertise"><div class="section-heading reveal"><div><span class="eyebrow">WHAT I DO</span><h2>Technical <span class="gradient-text">expertise</span></h2></div><p>Combining clean code, practical problem-solving, and a curiosity for emerging technology.</p></div>
-      <div class="expertise-grid">
-        <article class="expertise-card reveal"><div class="feature-icon purple">⌘</div><span class="card-index">01 / FRONTEND</span><h3>Web Development</h3><p>Building responsive, accessible web experiences with thoughtful layouts, interactions, and user-friendly design.</p><div class="mini-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="expertise-project-link" href="https://github.com/adityaraj150107-star/SCMS-AI" target="_blank" rel="noopener noreferrer">View Project <span>↗</span></a><div class="card-arrow">↗</div></article>
-        <article class="expertise-card reveal"><div class="feature-icon blue">{ }</div><span class="card-index">02 / BACKEND</span><h3>Backend & Databases</h3><p>Creating application logic, connecting databases, and building practical web apps with clean, maintainable code.</p><div class="mini-tags"><span>Python</span><span>Flask</span><span>SQL</span></div><a class="expertise-project-link" href="https://github.com/adityaraj150107-star/SCMS-AI" target="_blank" rel="noopener noreferrer">View Project <span>↗</span></a><div class="card-arrow">↗</div></article>
-        <article class="expertise-card reveal"><div class="feature-icon pink">✳</div><span class="card-index">03 / INTELLIGENCE</span><h3>AI & Machine Learning</h3><p>Exploring data-driven solutions through machine learning, deep learning, NLP, and AI-powered applications.</p><div class="mini-tags"><span>ML</span><span>Deep Learning</span><span>NLP</span></div><a class="expertise-project-link" href="https://github.com/adityaraj150107-star/SmartPlacementPredictions" target="_blank" rel="noopener noreferrer">View Project <span>↗</span></a><div class="card-arrow">↗</div></article>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section id="about" class="reveal scroll-mt-24 space-y-6">
+      <h2 class="font-display font-bold text-3xl sm:text-4xl">About me</h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Bio (Exact user-provided text) -->
+        <div class="lg:col-span-7 space-y-4 text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+          <p class="font-semibold text-base sm:text-lg" style="color: var(--text-primary);">
+            I’m an aspiring AI/ML Developer and BCA student specializing in Artificial Intelligence and Data Analytics at <span class="text-teal-400">Narmada College of Science &amp; Commerce, Bharuch, Gujarat</span>. I’m passionate about building intelligent applications, exploring emerging technologies, and developing practical solutions to real-world problems.
+          </p>
+          <p>
+            I enjoy working with data, exploring algorithms, understanding complex technical concepts, and transforming ideas into meaningful software solutions. My interests lie at the intersection of Artificial Intelligence, Machine Learning, software development, and modern application engineering.
+          </p>
+          <p>
+            My technical toolkit includes Python, Java, C, C++, SQL, SQLite, Flask, FastAPI, HTML, CSS, and JavaScript, along with knowledge of Machine Learning, Deep Learning, Natural Language Processing, and AI-powered application development. I also explore Generative AI, Agentic AI, and frameworks such as LangChain to understand how intelligent systems can improve the way applications are designed and developed.
+          </p>
+          <p>
+            Beyond technical knowledge, I believe that effective software development requires logical thinking, continuous learning, problem-solving, and the ability to understand real-world requirements. I focus on strengthening these skills through hands-on projects, practical implementation, and continuous experimentation with new technologies.
+          </p>
+          <p>
+            I continuously challenge myself to learn, build, and improve. My goal is to grow as an AI Engineer, contribute to innovative technology projects, and develop intelligent solutions that create meaningful impact.
+          </p>
+
+          <!-- Rounded Skill Pills -->
+          <div class="flex flex-wrap gap-2 pt-3">
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">Python</span>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">SQL / SQLite</span>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">Flask</span>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">FastAPI</span>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">Machine Learning</span>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">Deep Learning</span>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">NLP</span>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">Generative AI</span>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-700/60 bg-slate-800/40">LangChain</span>
+          </div>
+        </div>
+
+        <!-- Right Golden-Border Quote Card (Exact user-provided quote) -->
+        <div class="lg:col-span-5">
+          <div class="surface-card rounded-2xl p-8 border-l-4 border-l-amber-400 space-y-4">
+            <blockquote class="font-display font-bold text-xl sm:text-2xl leading-snug">
+              “I don't just want to write code. I want to build <span class="text-teal-400">intelligent solutions</span> that turn ideas into <span class="text-amber-400">innovation</span> and technology into <span class="text-amber-400">impact</span>.”
+            </blockquote>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="section-wrap section-block skills-section" id="skills"><div class="skills-title reveal"><h2>Technical <span>Skills</span></h2></div>
-      <div class="skills-grid">
-        <div class="skill-item reveal"><span class="tech-icon icon-c" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt=""></span><span>C Programming</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-python" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt=""></span><span>Python</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-java" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt=""></span><span>Java</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-design" aria-hidden="true"><span class="fa-symbol" aria-hidden="true">🎨</span></span><span>Web Design</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-html" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt=""></span><span>HTML</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-css" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt=""></span><span>CSS</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-ml" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg" alt=""></span><span>Machine Learning</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-ai" aria-hidden="true"><span class="fa-symbol" aria-hidden="true">🤖</span></span><span>AI / Robotics</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-dl" aria-hidden="true"><span class="fa-symbol" aria-hidden="true">▦</span></span><span>Deep Learning</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-tf" aria-hidden="true"><img src="https://cdn.simpleicons.org/tensorflow/FF6F00" alt=""></span><span>TensorFlow</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-keras" aria-hidden="true"><img src="https://cdn.simpleicons.org/keras/D00000" alt=""></span><span>Keras</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-ux" aria-hidden="true"><span class="fa-symbol" aria-hidden="true">♙</span></span><span>User Experience</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-js" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt=""></span><span>JavaScript</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-nlp" aria-hidden="true"><img src="https://cdn.simpleicons.org/huggingface/FFD21E" alt=""></span><span>NLP</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-flask" aria-hidden="true"><img src="https://cdn.simpleicons.org/flask/FFFFFF" alt=""></span><span>Flask</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-fastapi" aria-hidden="true"><img src="https://cdn.simpleicons.org/fastapi/05998B" alt=""></span><span>FastAPI</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-docker" aria-hidden="true"><img src="https://cdn.simpleicons.org/docker/2496ED" alt=""></span><span>Docker</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-sql" aria-hidden="true"><img src="https://cdn.simpleicons.org/sqlite/74B9FF" alt=""></span><span>SQL / SQLite</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-cpp" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt=""></span><span>C++</span></div>
-        <div class="skill-item reveal"><span class="tech-icon icon-streamlit" aria-hidden="true"><img src="https://cdn.simpleicons.org/streamlit/FF4B4B" alt=""></span><span>Streamlit</span></div>
+
+    <!-- 3. INTERACTIVE DASHBOARD SECTION -->
+    <section id="dashboard" class="reveal scroll-mt-24 space-y-6">
+      <div class="space-y-2">
+        <h2 class="font-display font-bold text-3xl sm:text-4xl">My work, as a dashboard</h2>
+        <p class="text-sm" style="color: var(--text-secondary);">
+          Pick a tool below. Every number, chart and project card on this page updates, just like a Power BI slicer.
+        </p>
+      </div>
+
+      <!-- Power BI-Style Slicer Pills -->
+      <div id="dashboard-filters" class="flex flex-wrap gap-2">
+        <button type="button" data-filter="All" class="dash-filter active px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-950 transition-all">All</button>
+        <button type="button" data-filter="Python" class="dash-filter px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-700/60 hover:border-teal-400 transition-all">Python</button>
+        <button type="button" data-filter="Flask" class="dash-filter px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-700/60 hover:border-teal-400 transition-all">Flask</button>
+        <button type="button" data-filter="FastAPI" class="dash-filter px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-700/60 hover:border-teal-400 transition-all">FastAPI</button>
+        <button type="button" data-filter="Machine Learning" class="dash-filter px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-700/60 hover:border-teal-400 transition-all">Machine Learning</button>
+        <button type="button" data-filter="SQLite" class="dash-filter px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-700/60 hover:border-teal-400 transition-all">SQLite</button>
+      </div>
+
+      <!-- 4 KPI Stat Cards with Animated Counters -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="surface-card rounded-2xl p-6 space-y-1">
+          <div id="kpi-projects" class="font-display font-bold text-4xl">2</div>
+          <span class="text-xs" style="color: var(--text-secondary);">Projects shown</span>
+        </div>
+        <div class="surface-card rounded-2xl p-6 space-y-1">
+          <div id="kpi-tools" class="font-display font-bold text-4xl">7</div>
+          <span class="text-xs" style="color: var(--text-secondary);">Core tools used</span>
+        </div>
+        <div class="surface-card rounded-2xl p-6 space-y-1">
+          <div id="kpi-skills" class="font-display font-bold text-4xl">20</div>
+          <span class="text-xs" style="color: var(--text-secondary);">Technical skills</span>
+        </div>
+        <div class="surface-card rounded-2xl p-6 space-y-1">
+          <div id="kpi-domains" class="font-display font-bold text-4xl">4</div>
+          <span class="text-xs" style="color: var(--text-secondary);">AI &amp; tech domains</span>
+        </div>
+      </div>
+
+      <!-- 2 Chart Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Doughnut Chart with Center Count + Tool Breakdown -->
+        <div class="lg:col-span-5 surface-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-semibold text-sm">Tools across projects</h3>
+          <div class="relative h-56 flex items-center justify-center">
+            <canvas id="toolsChart"></canvas>
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+              <span id="donut-center-count" class="font-display font-bold text-3xl">2</span>
+              <span class="text-[11px]" style="color: var(--text-secondary);">projects</span>
+            </div>
+          </div>
+          <div id="donut-legend" class="grid grid-cols-1 gap-1.5 pt-2 text-xs" style="color: var(--text-secondary);"></div>
+        </div>
+
+        <!-- Right: Segmented Horizontal Bars -->
+        <div class="lg:col-span-7 surface-card rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-sm">What each project is built with</h3>
+            <span id="dash-active-label" class="text-[11px] font-mono text-amber-400">Filter: All</span>
+          </div>
+
+          <div id="project-bars-container" class="space-y-5"></div>
+
+          <!-- Color Legend -->
+          <div class="flex flex-wrap gap-4 pt-3 border-t border-slate-700/40 text-xs" style="color: var(--text-secondary);">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-purple-500"></span>Python</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span>Flask / FastAPI</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-pink-500"></span>Machine Learning / AI</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-500"></span>SQLite / ORM</span>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="section-wrap section-block" id="projects">
-      <div class="section-heading reveal"><div><span class="eyebrow">SELECTED WORK</span><h2>My <span class="gradient-text">Projects</span></h2></div></div>
-      <div class="projects-grid projects-grid-two">
-        <article class="project-card reveal"><a class="project-image-link" href="https://github.com/adityaraj150107-star/SCMS-AI" target="_blank" rel="noreferrer" aria-label="Open Smart College Management System repository"><img class="project-real-image" src="assets/scms-ai-project.svg" alt="SCMS-AI smart college management project illustration" loading="lazy"></a><div class="project-content"><div class="project-meta"><span>01 / AI-POWERED EDTECH</span><span class="project-status"><i></i> Featured project</span></div><h3>Smart College Management System</h3><p>An AI-powered college management platform designed to bring student records, attendance, academic information, and smart insights together in one easy-to-use system.</p><div class="project-tags" aria-label="Technologies used">
-              <span class="tool-tag">Python</span>
-              <span class="tool-tag">Artificial Intelligence</span>
-              <span class="tool-tag">Flask Framework</span>
-              <span class="tool-tag">FastAPI</span>
-              <span class="tool-tag">SQLite Database</span>
-              <span class="tool-tag">SQLAlchemy ORM</span>
-            </div><a class="project-link" href="https://github.com/adityaraj150107-star/SCMS-AI" target="_blank" rel="noreferrer">View Project on GitHub <span>↗</span></a></div></article>
-        <article class="project-card reveal"><a class="project-image-link" href="https://github.com/adityaraj150107-star/SmartPlacementPredictions" target="_blank" rel="noreferrer" aria-label="Open Smart Placement Predictions repository"><img class="project-real-image" src="assets/smart-placement-project.svg" alt="SmartPlacementPredictions AI placement analytics project illustration" loading="lazy"></a><div class="project-content"><div class="project-meta"><span>02 / AI CAREER TECH</span><span class="project-status"><i></i> Featured project</span></div><h3>Smart Placement Predictions</h3><p>An AI-based placement prediction project with a Flask UI, designed to analyze student skills and profiles, estimate placement readiness, and support career preparation with data-driven insights.</p><div class="project-tags" aria-label="Technologies used">
-              <span class="tool-tag">Python</span>
-              <span class="tool-tag">Machine Learning</span>
-              <span class="tool-tag">Scikit-learn</span>
-              <span class="tool-tag">Flask Framework</span>
-              <span class="tool-tag">Artificial Intelligence</span>
-            </div><a class="project-link" href="https://github.com/adityaraj150107-star/SmartPlacementPredictions" target="_blank" rel="noreferrer">View Project on GitHub <span>↗</span></a></div></article>
+
+    <!-- 4. PROJECTS SECTION -->
+    <section id="projects" class="reveal scroll-mt-24 space-y-6">
+      <div class="space-y-2">
+        <h2 class="font-display font-bold text-3xl sm:text-4xl">Projects</h2>
+        <p class="text-sm" style="color: var(--text-secondary);">
+          Select a project to read more. The cards follow the tool you picked above.
+        </p>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- 5. SKILLS & TECHNOLOGIES SECTION -->
+    <section id="skills" class="reveal scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <h2 class="font-display font-bold text-3xl sm:text-4xl">Skills and technologies</h2>
+          <p class="text-sm" style="color: var(--text-secondary);">
+            The tools I use to build intelligent applications, APIs, and AI/ML solutions.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-skill-cat="All" class="skill-cat-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-400 text-slate-950 transition-all">All (20)</button>
+          <button type="button" data-skill-cat="Languages" class="skill-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-700/60 hover:border-amber-400 transition-all">Languages</button>
+          <button type="button" data-skill-cat="Web & Design" class="skill-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-700/60 hover:border-amber-400 transition-all">Web &amp; Design</button>
+          <button type="button" data-skill-cat="Backend & APIs" class="skill-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-700/60 hover:border-amber-400 transition-all">Backend &amp; APIs</button>
+          <button type="button" data-skill-cat="AI / ML & Data" class="skill-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-700/60 hover:border-amber-400 transition-all">AI / ML &amp; Data</button>
+        </div>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 6. EXPERIENCE AND EDUCATION TIMELINE (With Circle Motion) -->
+    <section id="education" class="reveal scroll-mt-24 space-y-6">
+      <div class="space-y-2">
+        <h2 class="font-display font-bold text-3xl sm:text-4xl">Experience and education</h2>
+        <p class="text-sm" style="color: var(--text-secondary);">
+          Where I have studied and built, newest first.
+        </p>
+      </div>
+
+      <div class="timeline-line space-y-8 max-w-3xl pt-2">
+        <div class="timeline-row flex items-start gap-5 group cursor-default">
+          <div class="timeline-circle mt-1.5"></div>
+          <div class="space-y-1">
+            <h3 class="font-display font-bold text-lg group-hover:text-teal-400 transition-colors">
+              BCA in Artificial Intelligence &amp; Data Analytics
+            </h3>
+            <p class="text-xs font-medium text-slate-400">
+              Narmada College of Science &amp; Commerce, Bharuch, Gujarat · Current
+            </p>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Specializing in AI, Machine Learning, algorithms, database management, and modern application engineering.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-row flex items-start gap-5 group cursor-default">
+          <div class="timeline-circle mt-1.5"></div>
+          <div class="space-y-1">
+            <h3 class="font-display font-bold text-lg group-hover:text-teal-400 transition-colors">
+              AI/ML &amp; Full-Stack Project Builder
+            </h3>
+            <p class="text-xs font-medium text-slate-400">
+              Independent Projects · Python, Flask, FastAPI, Scikit-learn
+            </p>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Built <strong style="color: var(--text-primary);">Smart College Management System (SCMS-AI)</strong> and <strong style="color: var(--text-primary);">Smart Placement Predictions</strong> with end-to-end backend APIs and ML models.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="section-wrap section-block resume-section" id="resume"><div class="resume-panel reveal"><div class="resume-actions"><a class="button button-primary" href="assets/resume.pdf" target="_blank" rel="noopener">Visit Resume <span>↗</span></a><a class="button button-primary resume-download-button" href="assets/resume.pdf" download="Aditya_Raj_Resume.pdf"><svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Resume</a></div></div></section>
-    <section class="section-wrap section-block contact-section" id="contact"><div class="contact-layout">
-      <div class="contact-card contact-intro reveal"><h3>Let's Connect</h3><p>I'm currently open to opportunities, collaborations, and interesting projects. Have a question or just want to say hi? Send me a message.</p><div class="contact-details"><a href="mailto:adityaraj150107@gmail.com"><span class="contact-icon">✉</span><span>adityaraj150107@gmail.com</span></a><div class="contact-location"><span class="contact-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span><span>Gujarat, India</span></div></div><div class="social-icons"><a href="https://github.com/adityaraj150107-star" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.76 2.04 3.23 1.55.1-.73.4-1.23.7-1.51-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.62 5.24-5.11 5.52.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a><a href="https://www.instagram.com/adityarajput._.05/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.2 2.5h9.6a4.7 4.7 0 0 1 4.7 4.7v9.6a4.7 4.7 0 0 1-4.7 4.7H7.2a4.7 4.7 0 0 1-4.7-4.7V7.2a4.7 4.7 0 0 1 4.7-4.7Zm0 1.8a2.9 2.9 0 0 0-2.9 2.9v9.6a2.9 2.9 0 0 0 2.9 2.9h9.6a2.9 2.9 0 0 0 2.9-2.9V7.2a2.9 2.9 0 0 0-2.9-2.9H7.2Zm4.8 3a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4Zm0 1.8a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8Z"/></svg></a><a href="https://www.linkedin.com/in/aditya-rajput-105768409" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.3 9.5h3.8v11.2H3.3V9.5Zm6.1 0H13v1.5h.1c.5-.9 1.7-1.9 3.6-1.9 3.9 0 4.6 2.5 4.6 5.7v5.9h-3.8v-5.2c0-1.2 0-2.9-1.8-2.9s-2.1 1.3-2.1 2.8v5.3H9.4V9.5Z"/></svg></a></div></div>
-      <form class="contact-card contact-form reveal" id="contactForm"><label class="sr-only" for="contactName">Your Name</label><input id="contactName" name="name" type="text" placeholder="Your Name" required><label class="sr-only" for="contactEmail">Your Email</label><input id="contactEmail" name="email" type="email" placeholder="Your Email" required><label class="sr-only" for="contactSubject">Subject</label><input id="contactSubject" name="subject" type="text" placeholder="Subject" required><label class="sr-only" for="contactMessage">Your Message</label><textarea id="contactMessage" name="message" placeholder="Your Message..." rows="5" required></textarea><button class="button button-primary contact-submit" type="submit">Send Message <span aria-hidden="true">➤</span></button><p class="contact-form-note">Your email app will open with the message ready to send.</p></form>
-    </div></section>
+
+    <!-- 7. LEARNING LOG SECTION (Matching Vaishnavi's Learning Log) -->
+    <section id="learning" class="reveal scroll-mt-24 space-y-6">
+      <div class="space-y-2">
+        <h2 class="font-display font-bold text-3xl sm:text-4xl">Learning log</h2>
+        <p class="text-sm" style="color: var(--text-secondary);">
+          What I am practising right now to keep growing as an AI Engineer.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="surface-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <h3 class="font-semibold text-base">Python &amp; Algorithms</h3>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Core programming, data structures, C, C++, Java &amp; logical problem solving.</p>
+          </div>
+          <span class="self-start px-3 py-1 rounded-full text-[11px] font-semibold bg-teal-400/15 text-teal-400 border border-teal-400/30">Learned</span>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <h3 class="font-semibold text-base">Backend &amp; SQL</h3>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Building APIs and databases with Flask, FastAPI, SQL &amp; SQLite.</p>
+          </div>
+          <span class="self-start px-3 py-1 rounded-full text-[11px] font-semibold bg-teal-400/15 text-teal-400 border border-teal-400/30">Learned</span>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <h3 class="font-semibold text-base">ML &amp; Deep Learning</h3>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Training predictive models with Scikit-learn, TensorFlow, Keras &amp; NLP.</p>
+          </div>
+          <span class="self-start px-3 py-1 rounded-full text-[11px] font-semibold bg-teal-400/15 text-teal-400 border border-teal-400/30">Learned</span>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 flex flex-col justify-between space-y-4 border-dashed border-amber-400/50">
+          <div class="space-y-2">
+            <h3 class="font-semibold text-base">Gen AI &amp; Agentic AI</h3>
+            <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Exploring Generative AI, Agentic workflows, and LangChain for intelligent apps.</p>
+          </div>
+          <span class="self-start px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-400/15 text-amber-400 border border-amber-400/30">Currently learning</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT SECTION (Matching Vaishnavi's Centered Card Grid) -->
+    <section id="contact" class="reveal scroll-mt-24">
+      <div class="surface-card rounded-3xl p-8 sm:p-12 space-y-8 max-w-4xl mx-auto">
+        <div class="text-center space-y-2">
+          <p class="text-xs font-mono uppercase tracking-widest text-teal-400">CONTACT</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl">Let's work together</h2>
+          <p class="text-sm max-w-lg mx-auto" style="color: var(--text-secondary);">
+            I'm actively looking for AI/ML and software developer opportunities. If you have a project, internship or question, pick any way below to reach me.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <a href="https://www.linkedin.com/in/aditya-rajput-105768409" target="_blank" rel="noopener noreferrer" class="surface-card contact-card rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 font-bold text-xs flex items-center justify-center shrink-0">in</span>
+              <div>
+                <p class="text-sm font-semibold">Connect on LinkedIn</p>
+                <p class="text-xs" style="color: var(--text-secondary);">Let's connect professionally</p>
+              </div>
+            </div>
+            <span class="arrow-icon text-slate-400 text-lg">↗</span>
+          </a>
+
+          <a href="mailto:adityaraj150107@gmail.com" class="surface-card contact-card rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <span class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center shrink-0">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="text-sm font-semibold">Email me</p>
+                <p class="text-xs truncate" style="color: var(--text-secondary);">adityaraj150107@gmail.com</p>
+              </div>
+            </div>
+            <span class="arrow-icon text-slate-400 text-lg shrink-0">↗</span>
+          </a>
+
+          <a href="https://github.com/adityaraj150107-star" target="_blank" rel="noopener noreferrer" class="surface-card contact-card rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 font-bold text-xs flex items-center justify-center shrink-0">GH</span>
+              <div>
+                <p class="text-sm font-semibold">GitHub</p>
+                <p class="text-xs" style="color: var(--text-secondary);">See my code and projects</p>
+              </div>
+            </div>
+            <span class="arrow-icon text-slate-400 text-lg">↗</span>
+          </a>
+
+          <a href="https://www.instagram.com/adityarajput._.05/" target="_blank" rel="noopener noreferrer" class="surface-card contact-card rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-pink-500/15 text-pink-400 font-bold text-xs flex items-center justify-center shrink-0">IG</span>
+              <div>
+                <p class="text-sm font-semibold">Instagram</p>
+                <p class="text-xs" style="color: var(--text-secondary);">@adityarajput._.05</p>
+              </div>
+            </div>
+            <span class="arrow-icon text-slate-400 text-lg">↗</span>
+          </a>
+        </div>
+
+        <div class="text-center pt-2">
+          <button type="button" id="copy-email-btn" class="px-5 py-2.5 rounded-full text-xs font-semibold border border-slate-700/70 hover:border-teal-400 hover:text-teal-400 transition-colors">
+            Copy email address
+          </button>
+        </div>
+      </div>
+    </section>
+
   </main>
-  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">A<span>R</span></span><span>Aditya<span class="muted">.dev</span></span></a><span>Designed & built with curiosity.</span><span>© <span id="year"></span> Aditya Raj</span><div class="footer-social"><a href="https://github.com/adityaraj150107-star" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.76 2.04 3.23 1.55.1-.73.4-1.23.7-1.51-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.62 5.24-5.11 5.52.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a><a href="https://www.instagram.com/adityarajput._.05/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7.2 2.5h9.6a4.7 4.7 0 0 1 4.7 4.7v9.6a4.7 4.7 0 0 1-4.7 4.7H7.2a4.7 4.7 0 0 1-4.7-4.7V7.2a4.7 4.7 0 0 1 4.7-4.7Zm0 1.8a2.9 2.9 0 0 0-2.9 2.9v9.6a2.9 2.9 0 0 0 2.9 2.9h9.6a2.9 2.9 0 0 0 2.9-2.9V7.2a2.9 2.9 0 0 0-2.9-2.9H7.2Zm4.8 3a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4Zm0 1.8a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8Z"/></svg></a><a href="https://www.linkedin.com/in/aditya-rajput-105768409" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.3 9.5h3.8v11.2H3.3V9.5Zm6.1 0H13v1.5h.1c.5-.9 1.7-1.9 3.6-1.9 3.9 0 4.6 2.5 4.6 5.7v5.9h-3.8v-5.2c0-1.2 0-2.9-1.8-2.9s-2.1 1.3-2.1 2.8v5.3H9.4V9.5Z"/></svg></a></div></footer>
-  <button class="back-top" id="backTop" aria-label="Back to top">↑</button><script src="script.js"></script>
-</body></html>
+
+  <footer class="border-t border-slate-800/50 py-8 text-center text-xs" style="color: var(--text-secondary);">
+    <p>Aditya Raj, AI/ML Developer &amp; BCA Student. Built with HTML, CSS and JavaScript.</p>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="surface-card rounded-2xl max-w-lg w-full p-6 space-y-4 relative">
+      <button type="button" id="close-modal-btn" aria-label="Close modal" class="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-slate-800/60 text-slate-400 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <span id="modal-category" class="text-xs font-mono uppercase tracking-wider text-teal-400"></span>
+      <h3 id="modal-title" class="font-display font-bold text-2xl pr-8"></h3>
+      <p id="modal-desc" class="text-sm leading-relaxed" style="color: var(--text-secondary);"></p>
+      <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+      <div class="pt-2 flex justify-end">
+        <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition-colors">
+          View on GitHub <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-xl bg-teal-400 text-slate-950 font-semibold text-sm shadow-xl"></div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: 'scms',
+        category: 'AI-Powered EdTech',
+        title: 'Smart College Management System',
+        shortDesc: 'An AI-powered college management platform unifying student records, attendance, academic info, and smart insights.',
+        fullDesc: 'Engineered to streamline campus operations, SCMS-AI unifies student profiles, attendance tracking, and academic analytics. Built with Python, Flask, FastAPI, and SQLAlchemy ORM backed by SQLite for fast, reliable data management.',
+        tools: ['Python', 'Flask', 'FastAPI', 'SQLite', 'Artificial Intelligence', 'SQLAlchemy'],
+        barColor: 'bg-teal-400',
+        pillColors: { 'Python': 'bg-purple-500/20 text-purple-300 border-purple-400/40', 'Flask': 'bg-teal-500/20 text-teal-300 border-teal-400/40', 'FastAPI': 'bg-sky-500/20 text-sky-300 border-sky-400/40', 'SQLite': 'bg-blue-500/20 text-blue-300 border-blue-400/40' },
+        segments: [
+          { label: 'Python', pct: 35, color: 'bg-purple-500' },
+          { label: 'Flask / FastAPI', pct: 30, color: 'bg-teal-400' },
+          { label: 'AI', pct: 20, color: 'bg-pink-500' },
+          { label: 'SQLite / ORM', pct: 15, color: 'bg-blue-500' }
+        ],
+        github: 'https://github.com/adityaraj150107-star/SCMS-AI'
+      },
+      {
+        id: 'placement',
+        category: 'Machine Learning',
+        title: 'Smart Placement Predictions',
+        shortDesc: 'An AI-based placement prediction web app with a Flask UI that analyzes student skills and profiles for placement readiness.',
+        fullDesc: 'Built using Scikit-learn machine learning models wrapped in a clean Flask web interface. Evaluates academic metrics and technical skill profiles to predict placement outcomes and highlight areas for student improvement.',
+        tools: ['Python', 'Machine Learning', 'Scikit-learn', 'Flask', 'Artificial Intelligence'],
+        barColor: 'bg-pink-500',
+        pillColors: { 'Python': 'bg-purple-500/20 text-purple-300 border-purple-400/40', 'Machine Learning': 'bg-pink-500/20 text-pink-300 border-pink-400/40', 'Flask': 'bg-teal-500/20 text-teal-300 border-teal-400/40' },
+        segments: [
+          { label: 'Python', pct: 35, color: 'bg-purple-500' },
+          { label: 'Machine Learning', pct: 40, color: 'bg-pink-500' },
+          { label: 'Flask', pct: 25, color: 'bg-teal-400' }
+        ],
+        github: 'https://github.com/adityaraj150107-star/SmartPlacementPredictions'
+      }
+    ];
+
+    const SKILLS = [
+      { badge: 'Py', badgeClass: 'bg-purple-500/20 text-purple-300', name: 'Python', sub: 'ML · Flask · FastAPI', cat: 'Languages' },
+      { badge: 'Jv', badgeClass: 'bg-amber-500/20 text-amber-300', name: 'Java', sub: 'Object-oriented dev', cat: 'Languages' },
+      { badge: 'C', badgeClass: 'bg-blue-500/20 text-blue-300', name: 'C Programming', sub: 'Core logic & memory', cat: 'Languages' },
+      { badge: 'C+', badgeClass: 'bg-blue-500/20 text-blue-300', name: 'C++', sub: 'OOP & algorithms', cat: 'Languages' },
+      { badge: 'JS', badgeClass: 'bg-amber-500/20 text-amber-300', name: 'JavaScript', sub: 'Interactive web UI', cat: 'Languages' },
+      { badge: 'H5', badgeClass: 'bg-orange-500/20 text-orange-300', name: 'HTML', sub: 'Semantic structure', cat: 'Web & Design' },
+      { badge: 'CS', badgeClass: 'bg-sky-500/20 text-sky-300', name: 'CSS', sub: 'Responsive layouts', cat: 'Web & Design' },
+      { badge: 'WD', badgeClass: 'bg-teal-500/20 text-teal-300', name: 'Web Design', sub: 'Modern visual systems', cat: 'Web & Design' },
+      { badge: 'UX', badgeClass: 'bg-pink-500/20 text-pink-300', name: 'User Experience', sub: 'Usability & flows', cat: 'Web & Design' },
+      { badge: 'Fl', badgeClass: 'bg-teal-500/20 text-teal-300', name: 'Flask', sub: 'Python web framework', cat: 'Backend & APIs' },
+      { badge: 'FA', badgeClass: 'bg-teal-500/20 text-teal-300', name: 'FastAPI', sub: 'High-speed REST APIs', cat: 'Backend & APIs' },
+      { badge: 'DB', badgeClass: 'bg-blue-500/20 text-blue-300', name: 'SQL / SQLite', sub: 'Relational databases', cat: 'Backend & APIs' },
+      { badge: 'Dk', badgeClass: 'bg-sky-500/20 text-sky-300', name: 'Docker', sub: 'Containers & deploy', cat: 'Backend & APIs' },
+      { badge: 'St', badgeClass: 'bg-rose-500/20 text-rose-300', name: 'Streamlit', sub: 'Data & AI web apps', cat: 'Backend & APIs' },
+      { badge: 'ML', badgeClass: 'bg-pink-500/20 text-pink-300', name: 'Machine Learning', sub: 'Predictive modeling', cat: 'AI / ML & Data' },
+      { badge: 'AI', badgeClass: 'bg-purple-500/20 text-purple-300', name: 'AI / Robotics', sub: 'Intelligent systems', cat: 'AI / ML & Data' },
+      { badge: 'DL', badgeClass: 'bg-pink-500/20 text-pink-300', name: 'Deep Learning', sub: 'Neural networks', cat: 'AI / ML & Data' },
+      { badge: 'TF', badgeClass: 'bg-orange-500/20 text-orange-300', name: 'TensorFlow', sub: 'DL model training', cat: 'AI / ML & Data' },
+      { badge: 'Kr', badgeClass: 'bg-rose-500/20 text-rose-300', name: 'Keras', sub: 'Rapid neural nets', cat: 'AI / ML & Data' },
+      { badge: 'NL', badgeClass: 'bg-teal-500/20 text-teal-300', name: 'NLP', sub: 'Text & language AI', cat: 'AI / ML & Data' }
+    ];
+
+    let activeDashFilter = 'All';
+    let activeSkillCat = 'All';
+    let toolsChartInstance = null;
+    let dashboardCountersStarted = false;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function applyTheme(mode) {
+      const html = document.documentElement;
+      const sun = document.getElementById('theme-icon-sun');
+      const moon = document.getElementById('theme-icon-moon');
+      const label = document.getElementById('theme-label');
+      if (mode === 'light') {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        sun.classList.add('hidden');
+        moon.classList.remove('hidden');
+        label.textContent = 'Dark mode';
+      } else {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        sun.classList.remove('hidden');
+        moon.classList.add('hidden');
+        label.textContent = 'Light mode';
+      }
+      try { localStorage.setItem('aditya_portfolio_theme', mode); } catch (e) {}
+    }
+
+    function startTypewriter() {
+      const roles = ['AI/ML Developer', 'BCA Student · AI & Data Analytics', 'Curious about machine learning', 'Python, Flask & FastAPI Builder'];
+      const el = document.getElementById('typewriter-text');
+      let rIdx = 0, cIdx = 0, deleting = false;
+
+      function tick() {
+        const current = roles[rIdx];
+        if (!deleting) {
+          cIdx++;
+          el.textContent = current.slice(0, cIdx);
+          if (cIdx === current.length) {
+            deleting = true;
+            setTimeout(tick, 1600);
+            return;
+          }
+          setTimeout(tick, 60);
+        } else {
+          cIdx--;
+          el.textContent = current.slice(0, cIdx);
+          if (cIdx === 0) {
+            deleting = false;
+            rIdx = (rIdx + 1) % roles.length;
+            setTimeout(tick, 350);
+            return;
+          }
+          setTimeout(tick, 32);
+        }
+      }
+      tick();
+    }
+
+    function animateCounter(el, target, duration = 700) {
+      if (!el) return;
+      const startVal = parseInt(el.textContent, 10);
+      const from = Number.isNaN(startVal) ? 0 : startVal;
+      if (from === target && el.dataset.animated === 'true') {
+        el.textContent = target;
+        return;
+      }
+      el.dataset.animated = 'true';
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(from + (target - from) * eased);
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function getFilteredProjects() {
+      return activeDashFilter === 'All'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.tools.includes(activeDashFilter));
+    }
+
+    function renderProjects() {
+      const filtered = getFilteredProjects();
+      const grid = document.getElementById('projects-grid');
+      grid.innerHTML = '';
+      filtered.forEach((p) => {
+        const card = document.createElement('article');
+        card.className = 'surface-card rounded-2xl overflow-hidden flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="h-1.5 w-full ${p.barColor}"></div>
+            <div class="p-6 space-y-4">
+              <span class="text-xs font-medium text-slate-400">${p.category}</span>
+              <h3 class="font-display font-bold text-xl">${p.title}</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">${p.shortDesc}</p>
+              <div class="flex flex-wrap gap-2">
+                ${p.tools.map(t => {
+                  const cls = (p.pillColors && p.pillColors[t]) || 'border-slate-700/60 bg-slate-800/40';
+                  return `<span class="px-2.5 py-0.5 rounded-full text-xs font-medium border ${cls}">${t}</span>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-5 pt-2 flex items-center justify-between">
+            <button type="button" data-project-id="${p.id}" class="read-more-btn text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors">
+              Read more
+            </button>
+            <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-slate-400 hover:text-teal-400 transition-colors">
+              GitHub ↗
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.querySelectorAll('.read-more-btn').forEach(btn => {
+        btn.addEventListener('click', () => openProjectModal(btn.dataset.projectId));
+      });
+    }
+
+    function openProjectModal(id) {
+      const p = PROJECTS.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('modal-category').textContent = p.category;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-desc').textContent = p.fullDesc;
+      document.getElementById('modal-stack').innerHTML = p.tools.map(t =>
+        `<span class="px-2.5 py-1 rounded-md text-xs font-mono border border-slate-700/60 bg-slate-800/50">${t}</span>`
+      ).join('');
+      document.getElementById('modal-github').href = p.github;
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderDashboard() {
+      const filtered = getFilteredProjects();
+      const uniqueTools = new Set();
+      filtered.forEach(p => p.tools.forEach(t => uniqueTools.add(t)));
+
+      animateCounter(document.getElementById('kpi-projects'), filtered.length, 550);
+      animateCounter(document.getElementById('kpi-tools'), uniqueTools.size, 650);
+      animateCounter(document.getElementById('donut-center-count'), filtered.length, 550);
+      document.getElementById('dash-active-label').textContent = `Filter: ${activeDashFilter}`;
+
+      const barsContainer = document.getElementById('project-bars-container');
+      barsContainer.innerHTML = filtered.map(p => `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold">${p.title}</span>
+            <span class="font-mono text-slate-400">${p.tools.length} tools</span>
+          </div>
+          <div class="h-3 w-full rounded-full overflow-hidden flex bg-slate-800/70">
+            ${p.segments.map(s => `<div class="${s.color} seg-bar-fill h-full" data-pct="${s.pct}" style="width: 0%" title="${s.label}"></div>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          barsContainer.querySelectorAll('.seg-bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.pct + '%';
+          });
+        });
+      });
+
+      const counts = {};
+      filtered.forEach(p => {
+        p.tools.forEach(t => { counts[t] = (counts[t] || 0) + 1; });
+      });
+
+      const labels = Object.keys(counts);
+      const data = Object.values(counts);
+      const colors = ['#a855f7', '#2dd4bf', '#3b82f6', '#ec4899', '#f59e0b', '#f97316', '#38bdf8'];
+
+      document.getElementById('donut-legend').innerHTML = labels.map((lbl, i) => `
+        <div class="flex items-center justify-between">
+          <span class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full" style="background:${colors[i % colors.length]}"></span>
+            <span>${lbl}</span>
+          </span>
+          <span class="font-mono">${counts[lbl]} ${counts[lbl] === 1 ? 'project' : 'projects'}</span>
+        </div>
+      `).join('');
+
+      const ctx = document.getElementById('toolsChart').getContext('2d');
+      if (toolsChartInstance) toolsChartInstance.destroy();
+      toolsChartInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels,
+          datasets: [{
+            data,
+            backgroundColor: labels.map((_, i) => colors[i % colors.length]),
+            borderWidth: 0,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '72%',
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      renderProjects();
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById('skills-grid');
+      const list = activeSkillCat === 'All'
+        ? SKILLS
+        : SKILLS.filter(s => s.cat === activeSkillCat);
+
+      grid.innerHTML = list.map(s => `
+        <div class="surface-card rounded-2xl p-4 flex items-center gap-3.5">
+          <span class="w-10 h-10 rounded-xl ${s.badgeClass} font-mono font-bold text-xs flex items-center justify-center shrink-0">${s.badge}</span>
+          <div class="min-w-0">
+            <p class="font-semibold text-sm truncate">${s.name}</p>
+            <p class="text-xs truncate" style="color: var(--text-secondary);">${s.sub}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateNavIndicator() {
+      const sections = ['about', 'dashboard', 'projects', 'skills', 'education', 'learning', 'contact'];
+      const indicator = document.getElementById('nav-indicator');
+      let currentId = null;
+
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 160 && rect.bottom >= 120) {
+          currentId = id;
+          break;
+        }
+      }
+
+      if (!currentId) {
+        indicator.style.opacity = '0';
+        return;
+      }
+
+      const activeLink = document.querySelector(`.nav-link[data-nav="${currentId}"]`);
+      if (activeLink) {
+        indicator.style.left = `${activeLink.offsetLeft}px`;
+        indicator.style.width = `${activeLink.offsetWidth}px`;
+        indicator.style.opacity = '1';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      try {
+        const saved = localStorage.getItem('aditya_portfolio_theme');
+        if (saved === 'light') applyTheme('light');
+      } catch (e) {}
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isLight = document.documentElement.classList.contains('light');
+        applyTheme(isLight ? 'dark' : 'light');
+      });
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          document.getElementById('mobile-menu').classList.add('hidden');
+        });
+      });
+
+      document.querySelectorAll('.dash-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.dash-filter').forEach(b => {
+            b.classList.remove('bg-white', 'text-slate-950');
+            b.classList.add('border', 'border-slate-700/60');
+          });
+          btn.classList.add('bg-white', 'text-slate-950');
+          btn.classList.remove('border', 'border-slate-700/60');
+          activeDashFilter = btn.dataset.filter;
+          renderDashboard();
+        });
+      });
+
+      document.querySelectorAll('.skill-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.skill-cat-btn').forEach(b => {
+            b.classList.remove('bg-amber-400', 'text-slate-950');
+            b.classList.add('border', 'border-slate-700/60');
+          });
+          btn.classList.add('bg-amber-400', 'text-slate-950');
+          btn.classList.remove('border', 'border-slate-700/60');
+          activeSkillCat = btn.dataset.skillCat;
+          renderSkills();
+        });
+      });
+
+      document.getElementById('close-modal-btn').addEventListener('click', () => {
+        const modal = document.getElementById('project-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('project-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'project-modal') {
+          e.currentTarget.classList.add('hidden');
+          e.currentTarget.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('copy-email-btn').addEventListener('click', async () => {
+        const email = 'adityaraj150107@gmail.com';
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch (err) {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast('Email copied: adityaraj150107@gmail.com');
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            if (entry.target.id === 'dashboard' && !dashboardCountersStarted) {
+              dashboardCountersStarted = true;
+              ['kpi-projects', 'kpi-tools', 'kpi-skills', 'kpi-domains', 'donut-center-count'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                  const target = parseInt(el.textContent, 10);
+                  el.textContent = '0';
+                  animateCounter(el, target, 850);
+                }
+              });
+            }
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      window.addEventListener('scroll', updateNavIndicator, { passive: true });
+      window.addEventListener('resize', updateNavIndicator);
+
+      startTypewriter();
+      renderDashboard();
+      renderSkills();
+      updateNavIndicator();
+    });
+  </script>
+</body>
+</html>
